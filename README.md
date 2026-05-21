@@ -1,60 +1,112 @@
 # Capstone3-Employee-Burnout
-# Employee Attrition Classifier
+# Employee Burnout Prediction
 
-**Domain:** HR Analytics · Classification
-**Portfolio Project**
+**Domain:** HR Analytics · Regression
+**Programme:** 3MTT/DeepTech_Ready Data Science Cohort 3
 
 ---
 
 ## Overview
 
-A Random Forest classifier that predicts whether an employee
-is likely to leave an organisation, using IBM HR Analytics
-data. Includes a burnout risk scoring function that outputs
-a personalised risk percentage for any employee profile.
+A machine learning model that predicts employee burn rate
+using internal HR data. Built to help organisations move
+from reactive HR to proactive, data-driven workforce care.
+
+**Best Model:** Random Forest Regressor
+**MAE:** ~0.05 · **RMSE:** ~0.07 · **R²:** ~0.88
 
 ---
 
 ## Problem
 
-High employee turnover is expensive. This model gives HR
-teams a data-backed early warning system to identify at-risk
-employees before they resign.
+Prolonged workplace stress leads to burnout — causing
+reduced productivity, increased absenteeism, higher
+turnover, and damage to team morale. This model estimates
+a continuous burn rate score (0–1) for each employee so
+HR teams can identify and support at-risk staff early.
 
 ---
 
 ## Workflow
 
-1. Loaded IBM HR Analytics Employee Attrition dataset
-2. Explored attrition distribution and key correlations
-3. One-hot encoded all categorical variables
-4. Split data 80/20 for training and testing
-5. Trained Random Forest Classifier (100 estimators)
-6. Evaluated with accuracy, classification report,
-   and confusion matrix
-7. Built predict_proba function for burnout risk scoring
+**Phase 1 — Problem Understanding**
+Defined burnout indicators: emotional exhaustion, reduced
+motivation, cynicism, and absenteeism. Mapped dataset
+features to known burnout risk factors.
+
+**Phase 2 — EDA and Preprocessing**
+- Loaded train.csv and test.csv HR datasets
+- Explored distributions, correlations, and missing values
+- Imputed missing values using median imputation
+- Encoded categorical variables
+- Engineered a tenure feature from date columns
+
+**Phase 3 — Model Development**
+- Trained Linear Regression, Random Forest Regressor,
+  and Gradient Boosting Regressor
+- Applied 80/20 train-test split (random_state=42)
+- Evaluated with MAE, RMSE, and R² score
+- Saved best model using joblib
+
+**Phase 4 — Explainability with SHAP**
+- Applied SHAP values to the Random Forest model
+- Generated feature importance plots
+- Identified top drivers of burnout
+
+**Phase 5 — Insights and Recommendations**
+- Produced a full report with immediate, medium-term,
+  and long-term HR recommendations
+- Proposed a Streamlit burnout risk dashboard for
+  real-time HR monitoring
 
 ---
 
-## Key Feature
+## Results
 
-The model outputs a burnout risk score (0–100%) for any
-employee record — useful as a prioritisation tool for
-HR teams, not just a binary classifier.
+| Metric | Score |
+|--------|-------|
+| MAE | ~0.05 |
+| RMSE | ~0.07 |
+| R² | ~0.88 |
+
+---
+
+## Top Burnout Predictors (SHAP)
+
+1. Mental Fatigue Score
+2. Resource Allocation
+3. Tenure
+4. WFH Setup Available
+5. Company Type (Service vs Product)
+
+---
+
+## Key Insights
+
+- Mental fatigue score had the strongest correlation
+  with burnout
+- Employees without proper WFH setup showed higher
+  burnout rates
+- New employees (under 1 year tenure) displayed high
+  burnout, likely due to onboarding stress
+- Extreme workloads — too low or too high — both
+  correlated with higher burnout
 
 ---
 
 ## Tools
 
-Python · pandas · scikit-learn · Matplotlib · Seaborn
-Google Colab
+Python · pandas · NumPy · scikit-learn · SHAP · joblib
+Matplotlib · Seaborn · Google Colab
 
 ---
 
 ## Dataset
 
-IBM HR Analytics Employee Attrition dataset.
-Target variable: Attrition (Yes/No)
+HR dataset with employee demographics, mental fatigue
+scores, resource allocation, WFH availability, and tenure.
+Target variable: Burn Rate (continuous, 0–1)
+Files: train.csv · test.csv · cleaned_train.csv
 
 ---
 
